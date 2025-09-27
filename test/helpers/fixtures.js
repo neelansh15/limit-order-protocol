@@ -62,6 +62,20 @@ async function deployRangeAmountCalculator () {
     return { rangeAmountCalculator };
 };
 
+async function deploySlippageProtectionHook (limitOrderProtocol) {
+    const SlippageProtectionHook = await ethers.getContractFactory('SlippageProtectionHook');
+    const slippageHook = await SlippageProtectionHook.deploy(limitOrderProtocol);
+    await slippageHook.waitForDeployment();
+    return { slippageHook };
+}
+
+async function deploySlippageSimulator (limitOrderProtocol) {
+    const SlippageSimulator = await ethers.getContractFactory('SlippageSimulator');
+    const slippageSimulator = await SlippageSimulator.deploy(limitOrderProtocol);
+    await slippageSimulator.waitForDeployment();
+    return { slippageSimulator };
+}
+
 module.exports = {
     deploySwapTokens,
     deploySeriesEpochManager,
@@ -70,4 +84,6 @@ module.exports = {
     deployUSDC,
     deployArbitraryPredicate,
     deploySwap,
+    deploySlippageProtectionHook,
+    deploySlippageSimulator,
 };
